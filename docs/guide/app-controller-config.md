@@ -17,6 +17,7 @@ let controller = AppController::new(
   settings_background="bg_settings",
   gallery_background="bg_gallery",
   menu_music=Some(menu_bgm),
+  ui_click_sfx_url="assets/ui/click.ogg",
   menu_music_loop=true,
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
@@ -53,7 +54,7 @@ let controller = AppController::new(
 
 - `languages`: list of `(display_name, locale_code)` tuples.
 - `ui_locale_path`: path to UI locales table file (single JSON).
-- `script_locale_dir`: path to script locales directory (`<code>.json` files).
+- `script_locale_dir`: path to script locale directory (`<code>.json` for text and `<code>-vocal.json` for voice URLs).
 - Default locale is the first item in `languages`.
 - If `languages` is empty, localization lookup is disabled.
 - If no persisted locale exists, startup enters locale selection first.
@@ -61,6 +62,7 @@ let controller = AppController::new(
 ## Audio configuration
 
 - `menu_music`: optional `Music` asset for menu phase.
+- `ui_click_sfx_url`: optional UI click SFX URL used for menu/settings/gallery/game UI actions.
 - `menu_music_loop`: whether menu music loops.
 
 ## Hooks

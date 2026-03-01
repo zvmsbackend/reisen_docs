@@ -11,6 +11,11 @@
 (wait-click [can-skip-bool])
 ```
 
+ボイスローカライズ:
+
+- `:voice "@key.path"` は `locales/<code>-vocal.json` から解決されます。
+- 見つからない場合は既定の `-vocal` ファイル、その後 `@` を外したキーへフォールバックします。
+
 ## 会話と選択
 
 ```lisp

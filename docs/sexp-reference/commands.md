@@ -36,6 +36,11 @@ Notes:
 
 `choice` and `menu` options use list items where `:id` is optional.
 
+Voice localization note:
+
+- `:voice "@key.path"` resolves from `locales/<code>-vocal.json`.
+- Missing vocal key falls back to default vocal locale file, then to stripped key text.
+
 ## Scene and figures
 
 ```lisp

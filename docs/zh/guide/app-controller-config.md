@@ -17,6 +17,7 @@ let controller = AppController::new(
   settings_background="bg_settings",
   gallery_background="bg_gallery",
   menu_music=Some(menu_bgm),
+  ui_click_sfx_url="assets/ui/click.ogg",
   menu_music_loop=true,
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
@@ -34,12 +35,13 @@ let controller = AppController::new(
 - `new_state`：新游戏状态构造器。
 - `ui_root_id`：UI 根节点 DOM id。
 - `assets`：资源仓库，启动时用于脚本资源校验。
+- `ui_click_sfx_url`：可选 UI 点击音效 URL（菜单/设置/画廊/游戏内按钮）。
 
 ## 本地化参数
 
 - `languages`：语言列表（显示名 + 代码）。
 - `ui_locale_path`：UI 多语言单文件路径。
-- `script_locale_dir`：脚本文本多语言目录。
+- `script_locale_dir`：脚本多语言目录（文本用 `<code>.json`，语音用 `<code>-vocal.json`）。
 - 默认语言为 `languages` 的第一项。
 
 ## 生命周期要点

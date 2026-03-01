@@ -46,7 +46,7 @@ When `languages` is empty, locale lookup is disabled.
 }
 ```
 
-### Script locales (separate files)
+### Script text locales (separate files)
 
 `locales/en.json`
 
@@ -64,6 +64,24 @@ When `languages` is empty, locale lookup is disabled.
 }
 ```
 
+### Script vocal locales (separate files)
+
+`locales/en-vocal.json`
+
+```json
+{
+  "demo.narrator.welcome": "assets/voice/en/welcome.ogg"
+}
+```
+
+`locales/ja-vocal.json`
+
+```json
+{
+  "demo.narrator.welcome": "assets/voice/ja/welcome.ogg"
+}
+```
+
 ## Script key usage
 
 Script localization is key-based with an `@` prefix.
@@ -75,6 +93,7 @@ Example:
 
 ```lisp
 (say Narrator "@demo.narrator.welcome")
+(say Narrator "@demo.narrator.welcome" :voice "@demo.narrator.welcome")
 ```
 
 ## Fallback behavior
@@ -89,6 +108,12 @@ Example:
 
 - selected locale file value
 - default locale file value
+- key text without `@` (for example `demo.narrator.welcome`)
+
+### Script vocal URLs (`:voice "@key"`)
+
+- selected vocal locale file value (`<code>-vocal.json`)
+- default vocal locale file value (`<default>-vocal.json`)
 - key text without `@` (for example `demo.narrator.welcome`)
 
 Missing entries emit console warnings.
