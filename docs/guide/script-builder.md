@@ -32,6 +32,7 @@ let script = builder.build()
 - `label(label)`
 - `jump(label)`
 - `jump_if(label, predicate)`
+- `jump_by(selector)`
 - `branch(then_label, else_label, predicate)`
 - `wait(ms)`
 - `wait_click(can_skip? = true)`
@@ -127,6 +128,27 @@ let script : Script[Unit] = script(builder => {
   ..say("Guide", "This part is built programmatically.")
   ..load_sexp("(say Guide \"This part is parsed from sexp text.\")")
   .wait_click()
+})
+```
+
+## Computed jump targets
+
+`jump_by` selects the destination label from runtime state.
+
+```moonbit
+let script : Script[Unit] = script(builder => {
+  builder
+  ..jump_by(state => {
+    if state.int_var("route") == 1 {
+      label(name="left")
+    } else {
+      label(name="right")
+    }
+  })
+  ..label(label(name="left"))
+  ..say("Guide", "Left path")
+  ..label(label(name="right"))
+  .say("Guide", "Right path")
 })
 ```
 

@@ -29,6 +29,7 @@ type SexpHostFunction[T] = (@state.GameState[T], ArrayView[@js.Value]) -> @js.Va
 
 ```lisp
 (jump-if good (eq (int-var "answer") 42))
+(jump-by (concat "route_" (text-var "route" "default")))
 (run-code (set-int "score" 7))
 ```
 

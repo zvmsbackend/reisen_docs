@@ -8,6 +8,7 @@ This page documents command forms lowered by the S-expression parser.
 (label <name>)
 (jump <label>)
 (jump-if <label> <predicate-expr>)
+(jump-by <selector-expr>)
 (wait <milliseconds>)
 (wait-click [can-skip-bool])
 ```
@@ -16,6 +17,7 @@ Notes:
 
 - `wait-click` defaults to `true` when omitted or invalid.
 - `jump-if` predicate uses expression evaluation (host/builtin functions).
+- `jump-by` selector evaluates to a label string.
 
 ## Dialog and choice
 
