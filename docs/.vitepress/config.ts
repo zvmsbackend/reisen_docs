@@ -15,6 +15,13 @@ const navZh = [
   { text: "API", link: "/zh/api/overview" }
 ]
 
+const navJa = [
+  { text: "ガイド", link: "/ja/guide/overview" },
+  { text: "Builder", link: "/ja/guide/script-builder" },
+  { text: "S式", link: "/ja/sexp-reference/overview" },
+  { text: "API", link: "/ja/api/overview" }
+]
+
 const sidebarEn = [
   {
     text: "Getting Started",
@@ -87,6 +94,42 @@ const sidebarZh = [
   }
 ]
 
+const sidebarJa = [
+  {
+    text: "はじめに",
+    items: [
+      { text: "概要", link: "/ja/getting-started/overview" },
+      { text: "インストール", link: "/ja/getting-started/install" },
+      { text: "最初のスクリプト", link: "/ja/getting-started/first-script" }
+    ]
+  },
+  {
+    text: "ガイド",
+    items: [
+      { text: "概要", link: "/ja/guide/overview" },
+      { text: "Script Builder", link: "/ja/guide/script-builder" },
+      { text: "ローカライズ", link: "/ja/guide/localization" },
+      { text: "AppController 設定", link: "/ja/guide/app-controller-config" },
+      { text: "ランタイム", link: "/ja/guide/runtime-model" },
+      { text: "アセット", link: "/ja/guide/assets" },
+      { text: "カスタムイベント", link: "/ja/guide/custom-events" }
+    ]
+  },
+  {
+    text: "S式リファレンス",
+    items: [
+      { text: "概要", link: "/ja/sexp-reference/overview" },
+      { text: "コマンド", link: "/ja/sexp-reference/commands" },
+      { text: "組み込み関数", link: "/ja/sexp-reference/builtins" },
+      { text: "ホスト関数", link: "/ja/sexp-reference/host-functions" }
+    ]
+  },
+  {
+    text: "API",
+    items: [{ text: "概要", link: "/ja/api/overview" }]
+  }
+]
+
 export default defineConfig({
   title: "Reisen",
   description: "Visual novel engine docs",
@@ -117,6 +160,16 @@ export default defineConfig({
       themeConfig: {
         nav: navZh,
         sidebar: sidebarZh,
+        socialLinks: [{ icon: "github", link: "https://github.com/sennenki/reisen" }]
+      }
+    },
+    ja: {
+      label: "日本語",
+      lang: "ja-JP",
+      link: "/ja/",
+      themeConfig: {
+        nav: navJa,
+        sidebar: sidebarJa,
         socialLinks: [{ icon: "github", link: "https://github.com/sennenki/reisen" }]
       }
     }

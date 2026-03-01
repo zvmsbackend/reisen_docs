@@ -1,0 +1,28 @@
+# AppController 設定
+
+`AppController::new(...)` はメニュー遷移、設定、ギャラリー、ゲーム実行の中心です。
+
+## コンストラクタ例
+
+```moonbit
+let controller = AppController::new(
+  script_factory,
+  new_state,
+  "ui-root",
+  assets,
+  save_namespace="mygame",
+  menu_background="bg_title",
+  settings_background="bg_settings",
+  gallery_background="bg_gallery",
+  languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
+  ui_locale_path="locales/ui.json",
+  script_locale_dir="locales/script",
+  render_sync~,
+)
+```
+
+## ローカライズ関連
+
+- `languages`: 表示名とロケールコード
+- `ui_locale_path`: UI ロケール単一ファイル
+- `script_locale_dir`: スクリプトロケールディレクトリ
