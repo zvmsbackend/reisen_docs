@@ -3,7 +3,7 @@
 Custom events pause script progression until external input arrives.
 
 ```lisp
-(wait-custom-event route (eq payload "open"))
+(wait-custom-event route (= payload "open"))
 (wait-custom-event-jump route payload)
 ```
 

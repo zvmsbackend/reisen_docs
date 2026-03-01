@@ -8,7 +8,7 @@ You can author your first script in either mode.
 (label start)
 (scene bg_temple)
 (say Guide "Welcome to Reisen")
-(jump-if good (eq (int-var "answer") 42))
+(jump-if good (= (int-var "answer") 42))
 (say Guide "Try again")
 (label good)
 (say Guide "Correct")

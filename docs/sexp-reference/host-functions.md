@@ -28,7 +28,7 @@ type SexpHostFunction[T] = (@state.GameState[T], ArrayView[@js.Value]) -> @js.Va
 ## Use in script expressions
 
 ```lisp
-(jump-if good (eq (int-var "answer") 42))
+(jump-if good (= (int-var "answer") 42))
 (jump-by (concat "route_" (text-var "route" "default")))
 (run-code (set-int "score" 7))
 ```
@@ -43,8 +43,8 @@ Expressions are evaluated recursively.
 
 Built-ins are available by default and can be overridden with `register_function`.
 
-- Logical/comparison: `eq`, `neq`, `not`, `and`, `or`, `gt`, `gte`, `lt`, `lte`
-- Numeric/string helpers: `add`, `sub`, `mul`, `div`, `mod`, `concat`
+- Logical/comparison: `=`, `!=`, `not`, `and`, `or`, `>`, `>=`, `<`, `<=`
+- Numeric/string helpers: `+`, `-`, `*`, `/`, `%`, `concat`
 - State reads: `int-var`, `flag`, `text-var`
 - State writes: `set-int`, `set-flag`, `set-text`
 
@@ -62,7 +62,7 @@ See [Built-ins](/sexp-reference/builtins) for details and examples.
 Example:
 
 ```lisp
-(wait-custom-event route (eq payload "open"))
+(wait-custom-event route (= payload "open"))
 (wait-custom-event-jump route payload)
 ```
 
