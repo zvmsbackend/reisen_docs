@@ -48,7 +48,7 @@ When `languages` is empty, locale lookup is disabled.
 
 ### Script locales (separate files)
 
-`locales/script/en.json`
+`locales/en.json`
 
 ```json
 {
@@ -56,7 +56,7 @@ When `languages` is empty, locale lookup is disabled.
 }
 ```
 
-`locales/script/ja.json`
+`locales/ja.json`
 
 ```json
 {
