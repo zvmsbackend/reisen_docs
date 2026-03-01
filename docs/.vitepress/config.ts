@@ -46,6 +46,7 @@ export default defineConfig({
         items: [
           { text: "Overview", link: "/sexp-reference/overview" },
           { text: "Commands", link: "/sexp-reference/commands" },
+          { text: "Built-ins", link: "/sexp-reference/builtins" },
           { text: "Host Functions", link: "/sexp-reference/host-functions" }
         ]
       },
