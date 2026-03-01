@@ -7,12 +7,14 @@ You can author your first script in either mode.
 ```lisp
 (label start)
 (scene bg_temple)
-(say Guide "Welcome to Reisen")
+(say Guide "@demo.narrator.welcome")
 (jump-if good (= (int-var "answer") 42))
 (say Guide "Try again")
 (label good)
 (say Guide "Correct")
 ```
+
+`@...` strings are treated as localization keys when script locale files are configured.
 
 Load with `ScriptBuilder::load_sexp` or parse via `reisen_parse_sexp_script`.
 

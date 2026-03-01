@@ -18,6 +18,9 @@ let controller = AppController::new(
   gallery_background="bg_gallery",
   menu_music=Some(menu_bgm),
   menu_music_loop=true,
+  languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
+  ui_locale_path="locales/ui.json",
+  script_locale_dir="locales",
   start_logo_urls=["assets/logo1.png", "assets/logo2.png"],
   start_logo_duration_ms=2000,
   render_sync~,
@@ -45,6 +48,15 @@ let controller = AppController::new(
 - `gallery_background`: gallery screen background asset id.
 - `start_logo_urls`: optional pre-menu logo sequence; empty array skips logo phase.
 - `start_logo_duration_ms`: per-logo display time in milliseconds.
+
+## Localization configuration
+
+- `languages`: list of `(display_name, locale_code)` tuples.
+- `ui_locale_path`: path to UI locales table file (single JSON).
+- `script_locale_dir`: path to script locales directory (`<code>.json` files).
+- Default locale is the first item in `languages`.
+- If `languages` is empty, localization lookup is disabled.
+- If no persisted locale exists, startup enters locale selection first.
 
 ## Audio configuration
 
