@@ -35,6 +35,7 @@ export default defineConfig({
         items: [
           { text: "Overview", link: "/guide/overview" },
           { text: "Script Builder", link: "/guide/script-builder" },
+          { text: "AppController Config", link: "/guide/app-controller-config" },
           { text: "Runtime Model", link: "/guide/runtime-model" },
           { text: "Assets", link: "/guide/assets" },
           { text: "Custom Events", link: "/guide/custom-events" }
