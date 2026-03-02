@@ -13,8 +13,8 @@
 
 ボイスローカライズ:
 
-- `:voice "@key.path"` は `locales/<code>-vocal.json` から解決されます。
-- 見つからない場合は既定の `-vocal` ファイル、その後 `@` を外したキーへフォールバックします。
+- `:voice "@relative/path"` は `vocal_locale_dir/<locale>/relative/path` に解決されます。
+- `vocal_locale_dir` が空の場合は `@` を外した相対パスへフォールバックします。
 
 ## 会話と選択
 

@@ -47,5 +47,5 @@
 
 语音本地化说明：
 
-- `:voice "@key.path"` 会从 `locales/<code>-vocal.json` 解析。
-- 缺失时按“默认语音文件 -> 去掉 `@` 的 key 文本”回退。
+- `:voice "@relative/path"` 会解析为 `vocal_locale_dir/<locale>/relative/path`。
+- `vocal_locale_dir` 为空时，回退为去掉 `@` 的相对路径文本。

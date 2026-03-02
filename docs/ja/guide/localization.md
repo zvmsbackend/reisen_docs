@@ -13,6 +13,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   render_sync~,
 )
 ```
@@ -21,7 +22,7 @@ let controller = AppController::new(
 
 - UI: `locales/ui.json`（単一ファイル）
 - Script テキスト: `locales/<code>.json`（言語ごとに分割）
-- Script ボイス: `locales/<code>-vocal.json`（言語ごとに分割）
+- Script ボイス: `vocal_locale_dir/<code>/...`（言語ごとのディレクトリ）
 
 ## キー規約
 
@@ -32,13 +33,13 @@ let controller = AppController::new(
 
 ```lisp
 (say Narrator "@demo.narrator.welcome")
-(say Narrator "@demo.narrator.welcome" :voice "@demo.narrator.welcome")
+(say Narrator "@demo/narrator/welcome.ogg" :voice "@demo/narrator/welcome.ogg")
 ```
 
 ## フォールバック
 
 - UI: 選択言語 -> 既定言語 -> `UiStrings::default()`
 - Script: 選択言語ファイル -> 既定言語ファイル -> `@` を外したキー
-- Script ボイス: 選択言語 `-vocal` ファイル -> 既定言語 `-vocal` ファイル -> `@` を外したキー
+- Script ボイス: `vocal_locale_dir/<選択言語>/<相対パス>` -> `vocal_locale_dir/<既定言語>/<相対パス>` -> `@` を外した相対パス
 
 キー欠落時は `console.warn` を出力します。

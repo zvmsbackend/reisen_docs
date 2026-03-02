@@ -18,6 +18,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   render_sync~,
 )
 ```
@@ -26,5 +27,6 @@ let controller = AppController::new(
 
 - `languages`: 表示名とロケールコード
 - `ui_locale_path`: UI ロケール単一ファイル
-- `script_locale_dir`: スクリプトロケールディレクトリ（テキストは `<code>.json`、ボイスは `<code>-vocal.json`）
+- `script_locale_dir`: スクリプトテキストロケールディレクトリ（`<code>.json`）
+- `vocal_locale_dir`: ローカライズ済みボイスのベースディレクトリ
 - `ui_click_sfx_url`: UI クリック音の URL（メニュー/設定/ギャラリー/ゲーム内ボタン）。

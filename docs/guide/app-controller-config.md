@@ -22,6 +22,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   start_logo_urls=["assets/logo1.png", "assets/logo2.png"],
   start_logo_duration_ms=2000,
   render_sync~,
@@ -54,7 +55,8 @@ let controller = AppController::new(
 
 - `languages`: list of `(display_name, locale_code)` tuples.
 - `ui_locale_path`: path to UI locales table file (single JSON).
-- `script_locale_dir`: path to script locale directory (`<code>.json` for text and `<code>-vocal.json` for voice URLs).
+- `script_locale_dir`: path to script text locale directory (`<code>.json`).
+- `vocal_locale_dir`: base directory for localized voice files.
 - Default locale is the first item in `languages`.
 - If `languages` is empty, localization lookup is disabled.
 - If no persisted locale exists, startup enters locale selection first.

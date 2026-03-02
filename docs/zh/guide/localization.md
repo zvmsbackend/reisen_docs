@@ -13,6 +13,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   render_sync~,
 )
 ```
@@ -20,6 +21,7 @@ let controller = AppController::new(
 - `languages`：显示名 + 语言代码。
 - `ui_locale_path`：UI 本地化单文件。
 - `script_locale_dir`：脚本文本按语言拆分文件目录。
+- `vocal_locale_dir`：语音本地化目录根路径。
 
 ## 文件格式
 
@@ -53,22 +55,16 @@ let controller = AppController::new(
 }
 ```
 
-### Script 语音（分文件）
+### Script 语音（目录）
 
-`locales/en-vocal.json`
+- 根目录来自 `vocal_locale_dir`。
+- 启用本地化时，语音路径按 `<vocal_locale_dir>/<locale>/...` 解析。
 
-```json
-{
-  "demo.narrator.welcome": "assets/voice/en/welcome.ogg"
-}
-```
+示例目录：
 
-`locales/zh-vocal.json`
-
-```json
-{
-  "demo.narrator.welcome": "assets/voice/zh/welcome.ogg"
-}
+```text
+assets/voice/en/demo/narrator/welcome.ogg
+assets/voice/zh/demo/narrator/welcome.ogg
 ```
 
 ## 脚本键约定
@@ -80,13 +76,13 @@ let controller = AppController::new(
 
 ```lisp
 (say Narrator "@demo.narrator.welcome")
-(say Narrator "@demo.narrator.welcome" :voice "@demo.narrator.welcome")
+(say Narrator "@demo/narrator/welcome.ogg" :voice "@demo/narrator/welcome.ogg")
 ```
 
 ## 回退策略
 
 - UI：选中语言 -> 默认语言（`languages[0]`）-> `UiStrings::default()`
 - Script：选中语言文件 -> 默认语言文件 -> 去掉 `@` 的 key 文本
-- Script 语音：选中 `-vocal` 文件 -> 默认 `-vocal` 文件 -> 去掉 `@` 的 key 文本
+- Script 语音：`vocal_locale_dir/<当前语言>/<相对路径>` -> `vocal_locale_dir/<默认语言>/<相对路径>` -> 去掉 `@` 的相对路径
 
 缺失键会输出 `console.warn`。

@@ -22,6 +22,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   start_logo_urls=["assets/logo1.png", "assets/logo2.png"],
   start_logo_duration_ms=2000,
   render_sync~,
@@ -41,7 +42,8 @@ let controller = AppController::new(
 
 - `languages`：语言列表（显示名 + 代码）。
 - `ui_locale_path`：UI 多语言单文件路径。
-- `script_locale_dir`：脚本多语言目录（文本用 `<code>.json`，语音用 `<code>-vocal.json`）。
+- `script_locale_dir`：脚本文本多语言目录（`<code>.json`）。
+- `vocal_locale_dir`：语音本地化目录根路径。
 - 默认语言为 `languages` 的第一项。
 
 ## 生命周期要点

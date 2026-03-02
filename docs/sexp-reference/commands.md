@@ -38,8 +38,8 @@ Notes:
 
 Voice localization note:
 
-- `:voice "@key.path"` resolves from `locales/<code>-vocal.json`.
-- Missing vocal key falls back to default vocal locale file, then to stripped key text.
+- `:voice "@relative/path"` resolves to `vocal_locale_dir/<locale>/relative/path`.
+- If `vocal_locale_dir` is empty, it falls back to stripped `relative/path` text.
 
 ## Scene and figures
 

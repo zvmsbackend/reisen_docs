@@ -22,6 +22,7 @@ let controller = AppController::new(
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
+  vocal_locale_dir="assets/voice",
   render_sync~,
 )
 ```
@@ -29,6 +30,7 @@ let controller = AppController::new(
 - `languages`: language display names and locale codes.
 - `ui_locale_path`: single JSON file for UI locale tables.
 - `script_locale_dir`: directory containing per-locale script JSON files (`<code>.json`).
+- `vocal_locale_dir`: base directory containing localized voice assets.
 
 When `languages` is empty, locale lookup is disabled.
 
@@ -64,22 +66,16 @@ When `languages` is empty, locale lookup is disabled.
 }
 ```
 
-### Script vocal locales (separate files)
+### Script vocal assets (directory)
 
-`locales/en-vocal.json`
+- Base directory comes from `vocal_locale_dir`.
+- If localization is enabled, voices resolve under `<vocal_locale_dir>/<locale>/...`.
 
-```json
-{
-  "demo.narrator.welcome": "assets/voice/en/welcome.ogg"
-}
-```
+Example layout:
 
-`locales/ja-vocal.json`
-
-```json
-{
-  "demo.narrator.welcome": "assets/voice/ja/welcome.ogg"
-}
+```text
+assets/voice/en/demo/narrator/welcome.ogg
+assets/voice/ja/demo/narrator/welcome.ogg
 ```
 
 ## Script key usage
@@ -93,7 +89,7 @@ Example:
 
 ```lisp
 (say Narrator "@demo.narrator.welcome")
-(say Narrator "@demo.narrator.welcome" :voice "@demo.narrator.welcome")
+(say Narrator "@demo/narrator/welcome.ogg" :voice "@demo/narrator/welcome.ogg")
 ```
 
 ## Fallback behavior
@@ -110,11 +106,11 @@ Example:
 - default locale file value
 - key text without `@` (for example `demo.narrator.welcome`)
 
-### Script vocal URLs (`:voice "@key"`)
+### Script vocal URLs (`:voice "@relative/path"`)
 
-- selected vocal locale file value (`<code>-vocal.json`)
-- default vocal locale file value (`<default>-vocal.json`)
-- key text without `@` (for example `demo.narrator.welcome`)
+- `vocal_locale_dir/<selected_locale>/<relative/path>` when selected locale exists
+- `vocal_locale_dir/<default_locale>/<relative/path>` when selected locale is empty
+- relative path without `@` when `vocal_locale_dir` is empty
 
 Missing entries emit console warnings.
 
