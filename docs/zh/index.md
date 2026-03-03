@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "Reisen"
+  name: "铃仙"
   text: "MoonBit 视觉小说引擎"
   tagline: "支持 ScriptBuilder 与 S-表达式两种脚本方式。"
   actions:

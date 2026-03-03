@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "Reisen"
+  name: "鈴仙"
   text: "MoonBit 向けビジュアルノベルエンジン"
   tagline: "ScriptBuilder と S式の両方でシナリオを構築できます。"
   actions:
