@@ -23,6 +23,7 @@ let controller = AppController::new(
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
   vocal_locale_dir="assets/voice",
+  credits="@ui.credits.body",
   render_sync~,
 )
 ```
@@ -31,6 +32,7 @@ let controller = AppController::new(
 - `ui_locale_path`: single JSON file for UI locale tables.
 - `script_locale_dir`: directory containing per-locale script JSON files (`<code>.json`).
 - `vocal_locale_dir`: base directory containing localized voice assets.
+- `credits`: optional credits body string; supports localized `@key`.
 
 When `languages` is empty, locale lookup is disabled.
 
@@ -42,9 +44,18 @@ When `languages` is empty, locale lookup is disabled.
 
 ```json
 {
-  "en": { "start_menu_new_game": "New Game" },
-  "ja": { "start_menu_new_game": "ニューゲーム" },
-  "zh": { "start_menu_new_game": "新游戏" }
+  "en": {
+    "start_menu_new_game": "New Game",
+    "menu_credits": "Credits"
+  },
+  "ja": {
+    "start_menu_new_game": "ニューゲーム",
+    "menu_credits": "クレジット"
+  },
+  "zh": {
+    "start_menu_new_game": "新游戏",
+    "menu_credits": "制作人员"
+  }
 }
 ```
 
@@ -54,7 +65,8 @@ When `languages` is empty, locale lookup is disabled.
 
 ```json
 {
-  "demo.narrator.welcome": "Welcome to Reisen"
+  "demo.narrator.welcome": "Welcome to Reisen",
+  "ui.credits.body": "[Credits]{font-size: 24px;}\nDirector: Alice\nProgramming: Bob"
 }
 ```
 
@@ -105,6 +117,12 @@ Example:
 - selected locale file value
 - default locale file value
 - key text without `@` (for example `demo.narrator.welcome`)
+
+### Credits text (`credits="@key"`)
+
+- selected locale file value
+- default locale file value
+- key text without `@`
 
 ### Script vocal URLs (`:voice "@relative/path"`)
 

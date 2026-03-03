@@ -14,6 +14,7 @@ let controller = AppController::new(
   ui_locale_path="locales/ui.json",
   script_locale_dir="locales",
   vocal_locale_dir="assets/voice",
+  credits="@ui.credits.body",
   render_sync~,
 )
 ```
@@ -22,6 +23,7 @@ let controller = AppController::new(
 - `ui_locale_path`：UI 本地化单文件。
 - `script_locale_dir`：脚本文本按语言拆分文件目录。
 - `vocal_locale_dir`：语音本地化目录根路径。
+- `credits`：可选 Credits 文本，支持 `@key`。
 
 ## 文件格式
 
@@ -31,9 +33,9 @@ let controller = AppController::new(
 
 ```json
 {
-  "en": { "start_menu_new_game": "New Game" },
-  "ja": { "start_menu_new_game": "ニューゲーム" },
-  "zh": { "start_menu_new_game": "新游戏" }
+  "en": { "start_menu_new_game": "New Game", "menu_credits": "Credits" },
+  "ja": { "start_menu_new_game": "ニューゲーム", "menu_credits": "クレジット" },
+  "zh": { "start_menu_new_game": "新游戏", "menu_credits": "制作人员" }
 }
 ```
 
@@ -43,7 +45,8 @@ let controller = AppController::new(
 
 ```json
 {
-  "demo.narrator.welcome": "Welcome to Reisen"
+  "demo.narrator.welcome": "Welcome to Reisen",
+  "ui.credits.body": "[制作人员]{font-size: 24px;}\n导演：Alice\n程序：Bob"
 }
 ```
 
@@ -84,5 +87,6 @@ assets/voice/zh/demo/narrator/welcome.ogg
 - UI：选中语言 -> 默认语言（`languages[0]`）-> `UiStrings::default()`
 - Script：选中语言文件 -> 默认语言文件 -> 去掉 `@` 的 key 文本
 - Script 语音：`vocal_locale_dir/<当前语言>/<相对路径>` -> `vocal_locale_dir/<默认语言>/<相对路径>` -> 去掉 `@` 的相对路径
+- Credits 文本：选中语言文件 -> 默认语言文件 -> 去掉 `@` 的 key 文本
 
 缺失键会输出 `console.warn`。
