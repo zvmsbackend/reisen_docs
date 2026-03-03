@@ -1,8 +1,17 @@
 # ローカライズ
 
-Reisen は言語選択を1つ保持し、UI とスクリプトテキストの両方に適用します。
+Reisen は 1 つの保存済み言語選択を使い、エンジン UI とスクリプトテキストの両方に適用します。
 
-## 設定例
+## 全体モデル
+
+- `languages` が空でない場合、初回起動時に言語選択を行います。
+- 選択したコードは保存キー `locale` に永続化されます。
+- その後は設定画面から言語変更できます。
+- UI 文字列とスクリプト文字列は同じロケールに追従します。
+
+## AppController オプション
+
+`AppController::new(...)` でローカライズ設定を行います:
 
 ```moonbit
 let controller = AppController::new(
@@ -19,17 +28,74 @@ let controller = AppController::new(
 )
 ```
 
-## ファイル構成
+- `languages`: 表示名とロケールコードの組。
+- `ui_locale_path`: UI ロケール表（単一 JSON）のパス。
+- `script_locale_dir`: スクリプトテキストのロケールディレクトリ（`<code>.json`）。
+- `vocal_locale_dir`: ボイス資産ローカライズのベースディレクトリ。
+- `credits`: 任意のクレジット本文。`@key` ローカライズ対応。
 
-- UI: `locales/ui.json`（単一ファイル）
-- Script テキスト: `locales/<code>.json`（言語ごとに分割）
-- Script ボイス: `vocal_locale_dir/<code>/...`（言語ごとのディレクトリ）
-- クレジット本文: `credits="@key"` で Script テキストロケールから解決
+`languages` が空の場合、ロケール解決は無効です。
 
-## キー規約
+## ファイル形式
 
-- `@key.path` はローカライズキーとして解決されます。
-- `@` なし文字列はそのまま表示されます。
+### UI ロケール（単一ファイル）
+
+`locales/ui.json`
+
+```json
+{
+  "en": {
+    "start_menu_new_game": "New Game",
+    "menu_credits": "Credits"
+  },
+  "ja": {
+    "start_menu_new_game": "ニューゲーム",
+    "menu_credits": "クレジット"
+  },
+  "zh": {
+    "start_menu_new_game": "新游戏",
+    "menu_credits": "制作人员"
+  }
+}
+```
+
+### スクリプトテキストロケール（分割ファイル）
+
+`locales/en.json`
+
+```json
+{
+  "demo.narrator.welcome": "Welcome to Reisen",
+  "ui.credits.body": "[Credits]{font-size: 24px;}\nDirector: Alice\nProgramming: Bob"
+}
+```
+
+`locales/ja.json`
+
+```json
+{
+  "demo.narrator.welcome": "Reisen へようこそ"
+}
+```
+
+### スクリプトボイス資産（ディレクトリ）
+
+- ベースディレクトリは `vocal_locale_dir`。
+- ローカライズ有効時、ボイスは `<vocal_locale_dir>/<locale>/...` で解決。
+
+例:
+
+```text
+assets/voice/en/demo/narrator/welcome.ogg
+assets/voice/ja/demo/narrator/welcome.ogg
+```
+
+## スクリプトキーの使い方
+
+スクリプトローカライズは `@` プレフィックスのキーを使います。
+
+- `@key.path` はローカライズキーとして扱われます。
+- `@` なし文字列はリテラル表示されます。
 
 例:
 
@@ -38,13 +104,36 @@ let controller = AppController::new(
 (say Narrator "@demo/narrator/welcome.ogg" :voice "@demo/narrator/welcome.ogg")
 ```
 
-## フォールバック
+## フォールバック動作
 
-- UI: 選択言語 -> 既定言語 -> `UiStrings::default()`
-- Script: 選択言語ファイル -> 既定言語ファイル -> `@` を外したキー
-- Script ボイス: `vocal_locale_dir/<選択言語>/<相対パス>` -> `vocal_locale_dir/<既定言語>/<相対パス>` -> `@` を外した相対パス
-- クレジット本文: 選択言語ファイル -> 既定言語ファイル -> `@` を外したキー
+### UI 文字列
 
-UI でのクレジットボタンは `menu_credits` キーでローカライズします。
+- 選択ロケール値
+- 既定ロケール値（`languages[0]`）
+- ビルトイン既定値 `UiStrings::default()`
+
+### スクリプト文字列（`@key`）
+
+- 選択ロケールファイル値
+- 既定ロケールファイル値
+- `@` を外したキー文字列（例: `demo.narrator.welcome`）
+
+### クレジット本文（`credits="@key"`）
+
+- 選択ロケールファイル値
+- 既定ロケールファイル値
+- `@` を外したキー文字列
+
+### スクリプトボイス URL（`:voice "@relative/path"`）
+
+- 選択ロケールがある場合: `vocal_locale_dir/<selected_locale>/<relative/path>`
+- 選択ロケールが空の場合: `vocal_locale_dir/<default_locale>/<relative/path>`
+- `vocal_locale_dir` が空の場合: `@` を外した `relative/path`
 
 キー欠落時は `console.warn` を出力します。
+
+## 実行時フロー補足
+
+- `locale` が未保存のときのみ言語選択 UI を表示。
+- 設定画面で言語変更すると UI ラベルとゲーム内テキストが即時更新。
+- セーブ進行はロケール選択と独立して保持されます。
