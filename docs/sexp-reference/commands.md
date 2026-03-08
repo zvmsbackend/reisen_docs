@@ -8,6 +8,7 @@ This page documents command forms lowered by the S-expression parser.
 (label <name>)
 (jump <label>)
 (jump-if <label> <predicate-expr>)
+(branch <then-label> <else-label> <predicate-expr>)
 (jump-by <selector-expr>)
 (wait <milliseconds>)
 (wait-click [can-skip-bool])
@@ -23,6 +24,7 @@ Notes:
 
 ```lisp
 (say <speaker> <text> [:typewriter bool] [:append bool] [:voice string])
+(say-many <speaker> (<text> ...) [:typewriter bool] [:append bool] [:voice string])
 (narrate <text>)
 (intro <text>)
 (choice (<text> <jump-label> [:id <id>]) ...)
@@ -45,11 +47,18 @@ Voice localization note:
 
 ```lisp
 (scene <background-id>)
-(show-figure <figure-id> (left))
-(show-figure <figure-id> (center))
-(show-figure <figure-id> (right))
-(show-figure <figure-id> (custom <x> <y>))
+(show-figure <figure-id> (left|center|right|custom <x> <y>)
+  [:kind pixi|dom]
+  [:layer <int>]
+  [:interactive bool]
+  [:opacity <double>] [:scale <double>] [:rotation <double>]
+  [:blur <double>] [:brightness <double>] [:contrast <double>]
+  [:saturation <double>] [:gamma <double>]
+  [:color-r <double>|:color-red <double>]
+  [:color-g <double>|:color-green <double>]
+  [:color-b <double>|:color-blue <double>])
 (hide-figure <figure-id>)
+(set-figure-interactive <figure-id> <bool>)
 ```
 
 Position fallback behavior:
@@ -78,15 +87,38 @@ Defaults:
 ## Effects and animation
 
 ```lisp
-(effect <target-id> <effect-id> (<param-key> <value>) ...)
+(effect <target-id> <effect-id>
+  (<param-key> <value>) ...
+  [:phase pre|post]
+  [:duration <milliseconds>]
+  [:easing linear|ease-in|ease-out|ease-in-out]
+  [:blocking bool])
 
-(animate <target-id> <prop> <duration-ms> <from> <to>)
+(animate <target-id> <prop> <duration-ms> [from] <to>
+  [:kind pixi|dom]
+  [:easing linear|ease-in|ease-out|ease-in-out]
+  [:blocking bool]
+  [:anchor (<x> <y>)])
+
+(animate-group <target-id>
+  [:kind pixi|dom]
+  (<prop> <duration-ms> [from] <to> [:easing ...] [:blocking bool] [:anchor (<x> <y>)])
+  ...)
+
+(mixed-group <target-id>
+  [:kind pixi|dom]
+  (<prop> <duration-ms> [from] <to> [:easing ...] [:blocking bool] [:anchor (<x> <y>)])
+  (effect <effect-id> (<param-key> <value>) ... [:phase ...] [:duration ...] [:easing ...] [:blocking bool])
+  ...)
 ```
 
-Current `animate` behavior:
+Notes:
 
-- `prop` of `opacity` uses explicit from/to.
-- Other `prop` values currently lower to opacity-style animation with `to` value.
+- Supported animation props: `opacity`, `position`, `scale`, `rotation`, `blur`, `brightness`, `contrast`, `saturation`, `gamma`, `color-red`, `color-green`, `color-blue`.
+- `from` is optional for all props; when omitted, animation starts from current value.
+- `:anchor` is used by scale animation (defaults to center when omitted/invalid).
+- `:kind` defaults to `pixi` for animate/group commands.
+- `animate-group` is animation-only; `mixed-group` supports both animation and effect steps.
 
 ## Events and hooks
 
