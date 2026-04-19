@@ -9,22 +9,21 @@ Reisen supports localization with one persisted language choice used for both en
 - Player can change language later from Settings.
 - UI strings and script strings both follow the selected locale.
 
-## AppController options
+## Facade options (recommended)
 
-Configure localization from `AppController::new(...)`:
+Configure localization from `run_browser_game(...)` and `AppContentConfig::new(...)`:
 
 ```moonbit
-let controller = AppController::new(
-  script_factory,
+run_browser_game(
+  script_factory_builder,
   new_state,
-  "ui-root",
-  assets,
-  languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
-  ui_locale_path="locales/ui.json",
-  script_locale_dir="locales",
-  vocal_locale_dir="assets/voice",
-  credits="@ui.credits.body",
-  render_sync~,
+  config=AppContentConfig::new(
+    languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
+    ui_locale_path="locales/ui.json",
+    script_locale_dir="locales",
+    vocal_locale_dir="assets/voice",
+    credits="@ui.credits.body",
+  ),
 )
 ```
 
@@ -33,6 +32,8 @@ let controller = AppController::new(
 - `script_locale_dir`: directory containing per-locale script JSON files (`<code>.json`).
 - `vocal_locale_dir`: base directory containing localized voice assets.
 - `credits`: optional credits body string; supports localized `@key`.
+
+When using `AppController::new(...)` directly, use `ui_locales_json`, `script_locale_json`, and `script_default_locale_json` (not `ui_locale_path`) for preloaded localization payloads.
 
 When `languages` is empty, locale lookup is disabled.
 

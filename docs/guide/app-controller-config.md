@@ -1,6 +1,6 @@
 # AppController Configuration
 
-`AppController::new(...)` is the main integration point for menu flow, settings, gallery, and in-game runtime switching.
+`AppController::new(...)` is the low-level integration point for menu flow, settings, gallery, and in-game runtime switching.
 
 ## Constructor shape
 
@@ -8,8 +8,9 @@
 let controller = AppController::new(
   script_factory,
   new_state,
-  "ui-root",
+  ui_port_factory,
   assets,
+  menu_factory,
   save_namespace="mygame",
   autosave_slot="autosave",
   autosave_title="Autosave",
@@ -21,23 +22,27 @@ let controller = AppController::new(
   ui_click_sfx_url="assets/ui/click.ogg",
   menu_music_loop=true,
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
-  ui_locale_path="locales/ui.json",
+  ui_locales_json=ui_locales_json,
+  script_locale_json=script_locale_json,
+  script_default_locale_json=script_default_locale_json,
   script_locale_dir="locales",
   vocal_locale_dir="assets/voice",
   credits="@ui.credits.body",
   start_logo_urls=["assets/logo1.png", "assets/logo2.png"],
   start_logo_duration_ms=2000,
-  render_sync~,
+  core_render_sync~,
+  render_extension?,
   event_hook~,
 )
 ```
 
 ## Required parameters
 
-- `script_factory`: async script loader/factory (`async () -> Script[T]`).
+- `script_factory`: script loader/factory. On js target: `async () -> Script[T]`; on native target: `() -> Script[T]`.
 - `new_state`: creates fresh `GameState[T]` for new game/replay contexts.
-- `ui_root_id`: root DOM id used by menu and runtime UI.
+- `ui_port_factory`: creates runtime UI ports.
 - `assets`: `AssetStore` used for script asset validation.
+- `menu_factory`: creates start/settings/gallery/credits/loading menus.
 
 ## Save and autosave
 
@@ -58,7 +63,9 @@ let controller = AppController::new(
 ## Localization configuration
 
 - `languages`: list of `(display_name, locale_code)` tuples.
-- `ui_locale_path`: path to UI locales table file (single JSON).
+- `ui_locales_json`: preloaded UI locales JSON payload.
+- `script_locale_json`: preloaded script locale JSON payload for selected locale.
+- `script_default_locale_json`: preloaded script locale JSON payload for default locale.
 - `script_locale_dir`: path to script text locale directory (`<code>.json`).
 - `vocal_locale_dir`: base directory for localized voice files.
 - `credits` supports `@key` and uses script locale fallback (selected -> default -> key without `@`).
@@ -66,6 +73,7 @@ let controller = AppController::new(
 - Default locale is the first item in `languages`.
 - If `languages` is empty, localization lookup is disabled.
 - If no persisted locale exists, startup enters locale selection first.
+- `ui_locale_path` is not an `AppController::new` parameter. It belongs to app loop/facade startup (`run_browser_app_loop`, `run_native_app_loop`, or facade config).
 
 ## Audio configuration
 
@@ -88,7 +96,32 @@ let controller = AppController::new(
 - Initial phase is `StartGate`.
 - `tick(elapsed_ms)` advances phase transitions and active runtime.
 - `submit_custom_event(name, payload)` forwards events only in `InGame` phase.
-- `run_browser_app_loop(app)` is the standard browser loop integration.
+- `run_browser_app_loop(app, ui_locale_path="...", script_locale_dir="...")` is the standard browser loop integration.
+
+## App Facade (latest)
+
+For new integrations, prefer the App Facade layer over wiring `AppController::new(...)` manually.
+
+- `run_browser_game(...)` (`app_web_facade`): one-shot browser bootstrap with Web assets, DOM UI, DOM menu, Pixi render hook, and app loop.
+- `run_native_game(...)` (`app_native_facade`): one-shot native bootstrap with Selene assets/audio/UI/menu, presenter render hooks, and native loop config.
+- `AppRuntimePorts::new(...)` (`app`): bundle runtime ports (`ui_port_factory`, `menu_factory`, `assets`, `audio`, render hooks, idle render).
+- `AppContentConfig::new(...)` (`app`): centralize content and product-level options (save namespace, menu/media, locales, logos, credits).
+- `create_app_controller(...)` (`app`): build an `AppController` from `ports + config` while preserving advanced override points (`save_store`, replay factories).
+
+Recommended split:
+
+- Use `run_browser_game` / `run_native_game` for app-level startup.
+- Use `create_app_controller` + `AppRuntimePorts` when you need custom host integration but still want a stable composition surface.
+- Fall back to direct `AppController::new(...)` only for low-level or transitional wiring.
+
+## Selene backend (experimental)
+
+The Selene backend path is currently **experimental**.
+
+- Intended use: native/backend integration and iteration on non-DOM runtime paths.
+- Current animation scope: scene/presenter animations are available; UI overlay fade transitions are available for panel and choices.
+- Current limitations: native backend media support for video and Live2D is not part of this experimental slice.
+- Stability note: API shape and behavior may still change while Selene backend support is being hardened.
 
 ## Minimal setup
 
@@ -96,12 +129,16 @@ let controller = AppController::new(
 let controller = AppController::new(
   script_factory,
   new_state,
-  "ui-root",
+  ui_port_factory,
   assets,
-  render_sync~,
+  menu_factory,
 )
 
-run_browser_app_loop(controller)
+run_browser_app_loop(
+  controller,
+  ui_locale_path="locales/ui.json",
+  script_locale_dir="locales",
+)
 ```
 
 ## Practical presets

@@ -23,6 +23,8 @@ npm run dev
 
 - `ScriptBuilder` / `script(...)`
 - `reisen_parse_sexp_script`
-- `start_game` / `AppController`
+- `run_browser_game` / `run_native_game`（Facade 优先启动）
+- `create_app_controller`（`ports + config` 组装，用于自定义宿主集成）
+- `AppController::new` / `start_game`（低层 API，适用于高级控制）
 
 下一步： [第一个脚本](/zh/getting-started/first-script)

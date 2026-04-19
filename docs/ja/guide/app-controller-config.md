@@ -1,6 +1,6 @@
 # AppController 設定
 
-`AppController::new(...)` はメニュー遷移、設定、ギャラリー、ゲーム実行切り替えの中核です。
+`AppController::new(...)` はメニュー遷移、設定、ギャラリー、ゲーム実行切り替えの低レベル統合入口です。
 
 ## コンストラクタ構成
 
@@ -8,8 +8,9 @@
 let controller = AppController::new(
   script_factory,
   new_state,
-  "ui-root",
+  ui_port_factory,
   assets,
+  menu_factory,
   save_namespace="mygame",
   autosave_slot="autosave",
   autosave_title="Autosave",
@@ -21,23 +22,27 @@ let controller = AppController::new(
   ui_click_sfx_url="assets/ui/click.ogg",
   menu_music_loop=true,
   languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
-  ui_locale_path="locales/ui.json",
+  ui_locales_json=ui_locales_json,
+  script_locale_json=script_locale_json,
+  script_default_locale_json=script_default_locale_json,
   script_locale_dir="locales",
   vocal_locale_dir="assets/voice",
   credits="@ui.credits.body",
   start_logo_urls=["assets/logo1.png", "assets/logo2.png"],
   start_logo_duration_ms=2000,
-  render_sync~,
+  core_render_sync~,
+  render_extension?,
   event_hook~,
 )
 ```
 
 ## 必須パラメータ
 
-- `script_factory`: 非同期スクリプトローダ/ファクトリ（`async () -> Script[T]`）。
+- `script_factory`: スクリプトローダ/ファクトリ。js ターゲットは `async () -> Script[T]`、native ターゲットは `() -> Script[T]`。
 - `new_state`: 新規ゲーム/リプレイ用の初期 `GameState[T]` を生成。
-- `ui_root_id`: メニュー/ランタイム UI が使うルート DOM id。
+- `ui_port_factory`: ランタイム UI ポートを生成。
 - `assets`: スクリプト資産検証に使う `AssetStore`。
+- `menu_factory`: スタート/設定/ギャラリー/クレジット/ロードメニューを生成。
 
 ## セーブ/オートセーブ
 
@@ -58,7 +63,9 @@ let controller = AppController::new(
 ## ローカライズ設定
 
 - `languages`: `(表示名, ロケールコード)` の配列。
-- `ui_locale_path`: UI ロケール単一 JSON のパス。
+- `ui_locales_json`: 事前ロード済み UI ロケール JSON ペイロード。
+- `script_locale_json`: 選択ロケールのスクリプト JSON ペイロード。
+- `script_default_locale_json`: 既定ロケールのスクリプト JSON ペイロード。
 - `script_locale_dir`: スクリプトテキストロケールディレクトリ（`<code>.json`）。
 - `vocal_locale_dir`: ボイスローカライズのベースディレクトリ。
 - `credits` は `@key` をサポートし、スクリプトテキストと同じ順でフォールバック（選択言語 -> 既定言語 -> `@` なしキー）。
@@ -66,6 +73,7 @@ let controller = AppController::new(
 - 既定ロケールは `languages` の先頭要素。
 - `languages` が空ならローカライズ解決は無効。
 - 保存済みロケールがない場合、起動時に言語選択へ入る。
+- `ui_locale_path` は `AppController::new` の引数ではなく、アプリループ/facade 起動側（`run_browser_app_loop`、`run_native_app_loop`、facade 設定）で指定します。
 
 ## オーディオ設定
 
@@ -88,7 +96,32 @@ let controller = AppController::new(
 - 初期フェーズは `StartGate`。
 - `tick(elapsed_ms)` がフェーズ遷移と実行中ランタイムを進行。
 - `submit_custom_event(name, payload)` は `InGame` フェーズでのみイベント転送。
-- `run_browser_app_loop(app)` が標準ブラウザループ統合 API。
+- `run_browser_app_loop(app, ui_locale_path="...", script_locale_dir="...")` が標準ブラウザループ統合 API。
+
+## App Facade（最新版）
+
+新規統合では、`AppController::new(...)` を直接配線するより App Facade 層の利用を推奨します。
+
+- `run_browser_game(...)`（`app_web_facade`）: Web アセット、DOM UI、DOM メニュー、Pixi レンダーフック、アプリループを一括で起動。
+- `run_native_game(...)`（`app_native_facade`）: Selene のアセット/音声/UI/メニュー、presenter レンダーフック、ネイティブループ設定を一括で起動。
+- `AppRuntimePorts::new(...)`（`app`）: ランタイムポート（`ui_port_factory`、`menu_factory`、`assets`、`audio`、render hooks、idle render）を集約。
+- `AppContentConfig::new(...)`（`app`）: コンテンツ/プロダクト設定（セーブ名前空間、メニュー/媒体、ローカライズ、ロゴ、credits）を集中管理。
+- `create_app_controller(...)`（`app`）: `ports + config` から `AppController` を構築しつつ、拡張ポイント（`save_store`、リプレイファクトリ）を維持。
+
+推奨レイヤ分割:
+
+- アプリ起動は `run_browser_game` / `run_native_game` を優先。
+- ホスト統合をカスタムしつつ安定した構成面を保ちたい場合は `create_app_controller` + `AppRuntimePorts` を使用。
+- 低レベル調整や移行中のみ `AppController::new(...)` を直接利用。
+
+## Selene backend（experimental）
+
+Selene backend 経路は現在 **experimental** です。
+
+- 想定用途: ネイティブ/バックエンド統合および非 DOM ランタイム経路の反復開発。
+- 現在のアニメーション範囲: scene/presenter アニメーションは利用可能、UI オーバーレイはパネルと選択肢のフェード遷移に対応。
+- 現在の制限: 実験段階では video と Live2D のネイティブ backend サポートは対象外。
+- 安定性メモ: Selene backend を強化中のため、API 形状や挙動は今後調整される可能性があります。
 
 ## 最小構成
 
@@ -96,12 +129,16 @@ let controller = AppController::new(
 let controller = AppController::new(
   script_factory,
   new_state,
-  "ui-root",
+  ui_port_factory,
   assets,
-  render_sync~,
+  menu_factory,
 )
 
-run_browser_app_loop(controller)
+run_browser_app_loop(
+  controller,
+  ui_locale_path="locales/ui.json",
+  script_locale_dir="locales",
+)
 ```
 
 ## 実運用プリセット

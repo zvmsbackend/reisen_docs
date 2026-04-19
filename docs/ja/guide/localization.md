@@ -9,22 +9,21 @@ Reisen は 1 つの保存済み言語選択を使い、エンジン UI とスク
 - その後は設定画面から言語変更できます。
 - UI 文字列とスクリプト文字列は同じロケールに追従します。
 
-## AppController オプション
+## Facade オプション（推奨）
 
-`AppController::new(...)` でローカライズ設定を行います:
+`run_browser_game(...)` と `AppContentConfig::new(...)` でローカライズ設定を行います:
 
 ```moonbit
-let controller = AppController::new(
-  script_factory,
+run_browser_game(
+  script_factory_builder,
   new_state,
-  "ui-root",
-  assets,
-  languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
-  ui_locale_path="locales/ui.json",
-  script_locale_dir="locales",
-  vocal_locale_dir="assets/voice",
-  credits="@ui.credits.body",
-  render_sync~,
+  config=AppContentConfig::new(
+    languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
+    ui_locale_path="locales/ui.json",
+    script_locale_dir="locales",
+    vocal_locale_dir="assets/voice",
+    credits="@ui.credits.body",
+  ),
 )
 ```
 
@@ -33,6 +32,8 @@ let controller = AppController::new(
 - `script_locale_dir`: スクリプトテキストのロケールディレクトリ（`<code>.json`）。
 - `vocal_locale_dir`: ボイス資産ローカライズのベースディレクトリ。
 - `credits`: 任意のクレジット本文。`@key` ローカライズ対応。
+
+`AppController::new(...)` を直接使う場合は、`ui_locale_path` ではなく `ui_locales_json`、`script_locale_json`、`script_default_locale_json` で事前ロード済みローカライズを渡します。
 
 `languages` が空の場合、ロケール解決は無効です。
 

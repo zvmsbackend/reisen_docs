@@ -9,22 +9,21 @@ Reisen 使用同一个持久化语言选择，同时驱动引擎 UI 与脚本文
 - 玩家后续可在设置中切换语言。
 - UI 文案与脚本文本都会跟随当前语言。
 
-## AppController 选项
+## Facade 选项（推荐）
 
-通过 `AppController::new(...)` 配置本地化：
+通过 `run_browser_game(...)` 与 `AppContentConfig::new(...)` 配置本地化：
 
 ```moonbit
-let controller = AppController::new(
-  script_factory,
+run_browser_game(
+  script_factory_builder,
   new_state,
-  "ui-root",
-  assets,
-  languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
-  ui_locale_path="locales/ui.json",
-  script_locale_dir="locales",
-  vocal_locale_dir="assets/voice",
-  credits="@ui.credits.body",
-  render_sync~,
+  config=AppContentConfig::new(
+    languages=[("English", "en"), ("日本語", "ja"), ("中文", "zh")],
+    ui_locale_path="locales/ui.json",
+    script_locale_dir="locales",
+    vocal_locale_dir="assets/voice",
+    credits="@ui.credits.body",
+  ),
 )
 ```
 
@@ -33,6 +32,8 @@ let controller = AppController::new(
 - `script_locale_dir`：脚本文本按语言拆分目录（`<code>.json`）。
 - `vocal_locale_dir`：语音资源本地化根目录。
 - `credits`：可选 Credits 正文，支持 `@key` 本地化。
+
+若直接使用 `AppController::new(...)`，请使用 `ui_locales_json`、`script_locale_json`、`script_default_locale_json`（而不是 `ui_locale_path`）来传递预加载本地化数据。
 
 当 `languages` 为空时，语言查找被禁用。
 

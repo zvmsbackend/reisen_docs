@@ -23,6 +23,8 @@ Common entry points:
 
 - `ScriptBuilder` / `script(...)` for programmatic authoring
 - `reisen_parse_sexp_script` for S-expression script authoring
-- `start_game` / `AppController` for runtime startup
+- `run_browser_game` / `run_native_game` for facade-first runtime startup
+- `create_app_controller` (`ports + config`) for custom host integration
+- `AppController::new` / `start_game` as low-level APIs for advanced control
 
 Continue with [First Script](/getting-started/first-script).
