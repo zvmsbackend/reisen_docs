@@ -114,14 +114,14 @@ let controller = AppController::new(
 - ホスト統合をカスタムしつつ安定した構成面を保ちたい場合は `create_app_controller` + `AppRuntimePorts` を使用。
 - 低レベル調整や移行中のみ `AppController::new(...)` を直接利用。
 
-## Selene backend（experimental）
+## Selene バックエンド（実験的）
 
-Selene backend 経路は現在 **experimental** です。
+Selene バックエンド経路は現在 **実験的** です。
 
 - 想定用途: ネイティブ/バックエンド統合および非 DOM ランタイム経路の反復開発。
 - 現在のアニメーション範囲: scene/presenter アニメーションは利用可能、UI オーバーレイはパネルと選択肢のフェード遷移に対応。
-- 現在の制限: 実験段階では video と Live2D のネイティブ backend サポートは対象外。
-- 安定性メモ: Selene backend を強化中のため、API 形状や挙動は今後調整される可能性があります。
+- 現在の制限: 実験段階では video と Live2D のネイティブバックエンドサポートは対象外。
+- 安定性メモ: Selene バックエンドを強化中のため、API 形状や挙動は今後調整される可能性があります。
 
 ## 最小構成
 

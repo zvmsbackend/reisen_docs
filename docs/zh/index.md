@@ -24,3 +24,9 @@ features:
     title: 本地化
     details: 支持 UI 与脚本文本的语言切换与回退。
 ---
+
+[Live 2D/内嵌Monaco编辑器演示](https://www.bilibili.com/video/BV18NAQzQEsM/)
+
+[完整游戏演示](https://sennenki.itch.io/kioku)
+
+[实验性 Selene 后端演示](https://sennenki.itch.io/kioku-selene)

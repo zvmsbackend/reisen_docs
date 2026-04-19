@@ -24,3 +24,9 @@ features:
     title: ローカライズ
     details: UI とスクリプトの言語切替をサポートします。
 ---
+
+[Live 2D/組み込み Monaco エディタのデモ](https://www.bilibili.com/video/BV18NAQzQEsM/)
+
+[コンプリートゲームのデモ](https://sennenki.itch.io/kioku)
+
+[実験的な Selene バックエンドのデモ](https://sennenki.itch.io/kioku-selene)

@@ -114,14 +114,14 @@ let controller = AppController::new(
 - 需要自定义宿主集成但又希望保留稳定组装面时，使用 `create_app_controller` + `AppRuntimePorts`。
 - 仅在底层调试或迁移阶段，再直接使用 `AppController::new(...)`。
 
-## Selene backend（experimental）
+## Selene 后端（实验性）
 
-Selene backend 路径当前处于 **experimental** 阶段。
+Selene 后端路径当前处于 **实验性** 阶段。
 
 - 目标场景：用于原生/后端集成与非 DOM 运行路径迭代。
 - 当前动画范围：scene/presenter 动画可用；UI 覆盖层支持面板与选项的淡入淡出过渡。
 - 当前限制：实验阶段暂不包含 video 与 Live2D 的原生后端支持。
-- 稳定性说明：在 Selene backend 能力持续加固期间，相关 API 形态与行为仍可能调整。
+- 稳定性说明：在 Selene 后端能力持续加固期间，相关 API 形态与行为仍可能调整。
 
 ## 最小配置
 

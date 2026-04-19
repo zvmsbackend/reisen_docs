@@ -24,3 +24,9 @@ features:
     title: Two authoring modes
     details: Author scripts with S-expressions or ScriptBuilder, depending on project needs.
 ---
+
+[Live 2D/Embedded Monaco Editor Demo](https://www.bilibili.com/video/BV18NAQzQEsM/)
+
+[Full-Blown Game Demo](https://sennenki.itch.io/kioku)
+
+[Experimental Selene Backend Demo](https://sennenki.itch.io/kioku-selene)
